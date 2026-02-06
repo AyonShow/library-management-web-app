@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>All Books</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            min-height: 100vh;
+            margin: 0;
+            background: linear-gradient(135deg, #5dade2, #0b1c2d);
+            font-family: "Segoe UI", sans-serif;
+            overflow: hidden;
+            padding: 40px;
+        }
+
+        /* Fire animation */
+        .fire {
+            position: absolute;
+            bottom: -120px;
+            width: 120px;
+            height: 120px;
+            background: radial-gradient(circle, rgba(255,255,255,0.6), rgba(255,140,0,0.4), rgba(255,69,0,0.2));
+            border-radius: 50%;
+            filter: blur(20px);
+            animation: fireMove 14s infinite ease-in;
+            opacity: 0.4;
+        }
+
+        .fire:nth-child(1) { left: 10%; animation-duration: 16s; }
+        .fire:nth-child(2) { left: 30%; animation-duration: 20s; }
+        .fire:nth-child(3) { left: 55%; animation-duration: 18s; }
+        .fire:nth-child(4) { left: 75%; animation-duration: 22s; }
+        .fire:nth-child(5) { left: 90%; animation-duration: 17s; }
+
+        @keyframes fireMove {
+            0% {
+                transform: translateY(0) scale(0.7);
+                opacity: 0;
+            }
+            20% {
+                opacity: 0.45;
+            }
+            100% {
+                transform: translateY(-120vh) scale(1.2);
+                opacity: 0;
+            }
+        }
+
+        /* Card container */
+        .table-card {
+            background: rgba(255, 255, 255, 0.97);
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: 0 30px 70px rgba(11, 28, 45, 0.6);
+            position: relative;
+            z-index: 10;
+        }
+
+        h2 {
+            color: #0b1c2d;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        /* Table styling */
+        .table {
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .table thead {
+            background: linear-gradient(135deg, #5dade2, #1f3a5f);
+            color: white;
+        }
+
+        .table th {
+            font-weight: 600;
+            text-align: center;
+        }
+
+        .table td {
+            text-align: center;
+            vertical-align: middle;
+            color: #1f3a5f;
+        }
+
+        .table tbody tr {
+            transition: all 0.3s ease;
+        }
+
+        .table tbody tr:hover {
+            background-color: #eaf4fb;
+            transform: scale(1.01);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Fire background -->
+    <div class="fire"></div>
+    <div class="fire"></div>
+    <div class="fire"></div>
+    <div class="fire"></div>
+    <div class="fire"></div>
+
+    <!-- Table card -->
+    <div class="container table-card">
+        <h2>📚 All Books</h2>
+
+        <div class="table-responsive">
+            <table class="table table-bordered table-hover">
+                <thead>
+                    <tr>
+                        <th>Book Name</th>
+                        <th>Book Code</th>
+                        <th>Total</th>
+                        <th>Subject</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for b in books %}
+                    <tr>
+                        <td>{{ b[0] }}</td>
+                        <td>{{ b[1] }}</td>
+                        <td>{{ b[2] }}</td>
+                        <td>{{ b[3] }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Add Book | Library Manager</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            min-height: 100vh;
+            margin: 0;
+            font-family: "Segoe UI", sans-serif;
+            background: radial-gradient(circle at top, #3b2f2f, #1e1a18);
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Floating book animation */
+        .book {
+            position: absolute;
+            width: 40px;
+            height: 55px;
+            background: linear-gradient(135deg, #c49b63, #8b5a2b);
+            border-radius: 4px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+            animation: floatBooks 20s linear infinite;
+            opacity: 0.6;
+        }
+
+        .book::before {
+            content: '';
+            position: absolute;
+            right: 6px;
+            top: 0;
+            width: 4px;
+            height: 100%;
+            background: rgba(255,255,255,0.35);
+        }
+
+        @keyframes floatBooks {
+            0% {
+                transform: translateY(110vh) rotate(0deg);
+                opacity: 0;
+            }
+            20% {
+                opacity: 0.6;
+            }
+            100% {
+                transform: translateY(-120vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Book positions */
+        .book:nth-child(1) { left: 10%; animation-duration: 22s; }
+        .book:nth-child(2) { left: 25%; animation-duration: 18s; }
+        .book:nth-child(3) { left: 40%; animation-duration: 26s; }
+        .book:nth-child(4) { left: 60%; animation-duration: 20s; }
+        .book:nth-child(5) { left: 75%; animation-duration: 24s; }
+        .book:nth-child(6) { left: 90%; animation-duration: 19s; }
+
+        /* Card */
+        .card {
+            background: rgba(255, 255, 255, 0.96);
+            border-radius: 18px;
+            box-shadow: 0 25px 60px rgba(0,0,0,0.6);
+            border: none;
+            z-index: 10;
+        }
+
+        .card-title {
+            font-weight: 700;
+            color: #3b2f2f;
+        }
+
+        .form-control {
+            border-radius: 10px;
+        }
+
+        .btn-primary {
+            background-color: #8b5a2b;
+            border: none;
+            border-radius: 10px;
+            font-weight: 600;
+        }
+
+        .btn-primary:hover {
+            background-color: #6f4518;
+        }
+    </style>
+</head>
+<body>
+
+<!-- Floating Books -->
+<div class="book"></div>
+<div class="book"></div>
+<div class="book"></div>
+<div class="book"></div>
+<div class="book"></div>
+<div class="book"></div>
+
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-md-6 col-lg-5">
+            <div class="card p-4">
+                <h3 class="card-title text-center mb-4">📖 Add New Book</h3>
+
+                <form method="post">
+                    <div class="mb-3">
+                        <label class="form-label">Book Name</label>
+                        <input type="text" name="book_name" class="form-control" placeholder="Enter book name" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Book Code</label>
+                        <input type="text" name="book_code" class="form-control" placeholder="Unique book code" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Total Copies</label>
+                        <input type="number" name="total" class="form-control" placeholder="Number of copies" required>
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label">Subject</label>
+                        <input type="text" name="subject" class="form-control" placeholder="Book subject" required>
+                    </div>
+
+
+                    <button type="submit" class="btn btn-primary w-100">
+                        ➕ Add Book to Library
+                    </button>
+                    
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
